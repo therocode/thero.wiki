@@ -1,6 +1,6 @@
 # CopyablePolymorphic
 
-[Code](https://github.com/therocode/thero/blob/master/include/thero/copyablepolymorphic.hpp)
+View the [code](https://github.com/therocode/thero/blob/master/include/thero/copyablepolymorphic.hpp) in the repository
 
 ## Purpose
 
