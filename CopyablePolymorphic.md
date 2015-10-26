@@ -6,9 +6,9 @@ With polymorphic types you often want to store them as the base class, to for ex
 
 ## Usage
 
-Since this deals with polymorphism, let us first define some polymorphic types
+Since this deals with polymorphism, let us first define some polymorphic types.
 
-```
+```cpp
 class Animal
 {
 };
@@ -20,4 +20,27 @@ class Monkey : public Animal
 class Giraffe : public Animal
 {
 }
+```
+
+Let's make a useful alias to make the CopyablePolymorphic neater to work with. The template type passed is the base class of the polymorphic types you want to work with.
+
+```cpp
+using CopyableAnimal = CopyablePolymorphic<Animal>;
+```
+
+Copyable polymorphic animals can now be created, and copied. The wrapper ensures that the object is completely owned by the wrapper itself, and copying it will trigger the copy mechanics of the derived type being stored.
+
+```cpp
+CopyableAnimal animal1(Monkey());
+CopyableAnimal animal2(Giraffe());
+CopyableAnimal animal3 = animal1;
+
+std::vector<CopyableAnimal> animals{animal1, animal2, animal3};
+std::vector<CopyableAnimal> copyOfAnimals = animals;
+```
+
+To access the stored object of the wrapper, use the .get() method and you'll get a reference.
+
+```cpp
+animal1.get();
 ```
