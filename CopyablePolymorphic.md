@@ -56,11 +56,11 @@ Copyable polymorphic animals can now be created, and copied. The wrapper ensures
     std::vector<CopyableAnimal> copyOfAnimals = animals;
 ```
 
-To access the stored object of the wrapper, use the .get() method and you'll get a reference.
+To access the stored object of the wrapper, use the * or -> operators just like a pointer.
 
 ```cpp
     for(auto& animal : copyOfAnimals)
-        animal.get().makeNoise();
+        animal->makeNoise();
 ```
 
 Output:
