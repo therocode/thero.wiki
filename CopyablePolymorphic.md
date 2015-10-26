@@ -13,36 +13,60 @@ Since this deals with polymorphism, let us first define some polymorphic types.
 ```cpp
 class Animal
 {
+    public: 
+        virtual void makeNoise() const
+        {   
+            std::cout << "...\n";
+        }   
 };
 
 class Monkey : public Animal
 {
-}
+    public: 
+        virtual void makeNoise() const override
+        {   
+            std::cout << "oh oh AH!\n";
+        }   
+};
 
 class Giraffe : public Animal
 {
-}
+    public: 
+        virtual void makeNoise() const override
+        {   
+            std::cout << "moooo\n";
+        }   
+};
 ```
 
 Let's make a useful alias to make the CopyablePolymorphic neater to work with. The template type passed is the base class of the polymorphic types you want to work with.
 
 ```cpp
-using CopyableAnimal = CopyablePolymorphic<Animal>;
+using CopyableAnimal = th::CopyablePolymorphic<Animal>;
 ```
 
 Copyable polymorphic animals can now be created, and copied. The wrapper ensures that the object is completely owned by the wrapper itself, and copying it will trigger the copy mechanics of the derived type being stored.
 
 ```cpp
-CopyableAnimal animal1(Monkey());
-CopyableAnimal animal2(Giraffe());
-CopyableAnimal animal3 = animal1;
+    CopyableAnimal animal1 = Monkey();
+    CopyableAnimal animal2 = Giraffe();
+    CopyableAnimal animal3 = animal1;
 
-std::vector<CopyableAnimal> animals{animal1, animal2, animal3};
-std::vector<CopyableAnimal> copyOfAnimals = animals;
+    std::vector<CopyableAnimal> animals{animal1, animal2, animal3};
+    std::vector<CopyableAnimal> copyOfAnimals = animals;
 ```
 
 To access the stored object of the wrapper, use the .get() method and you'll get a reference.
 
 ```cpp
-animal1.get();
+    for(auto& animal : copyOfAnimals)
+        animal.get().makeNoise();
+```
+
+Output:
+
+```
+oh oh AH!
+moooo
+oh oh AH!
 ```
