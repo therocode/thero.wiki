@@ -13,7 +13,7 @@ Note that this class by default uses seeding from std::random_device and uses st
 The class is templated and works on a single type at a time. Let's start by making an alias to use it with integers.
 
 ```cpp
-//As seen, a custom random engine is optionally provided
+//As seen, a custom random engine can optionally be provided
 using IntSelector = th::RandomSelector<int32_t/*, CustomRandomEngine*/>;
 ```
 
