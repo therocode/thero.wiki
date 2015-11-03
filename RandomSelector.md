@@ -17,7 +17,7 @@ The class is templated and works on a single type at a time. Let's start by maki
 using IntSelector = th::RandomSelector<int32_t/*, CustomRandomEngine*/>;
 ```
 
-Now we can create instances and use them to get a random integer from a selector. The following returns the values uniformly distributed with a randomly picked seed.
+Now we can create instances and use them to get a random integer from a selection. The following returns the values uniformly distributed with a randomly picked seed.
 
 ```cpp
 IntSelector intSelector({1, 4, 7});
