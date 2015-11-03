@@ -32,8 +32,8 @@ This usage can be further configured as follows.
 //uses custom seed 45 and will always give the same value
 auto seededNumber = IntSelector({3, 6, 8}, 45);
 
-//these weights are relative to each other,
-//so in this line 3 is four times as likely to be choosen over 1
+//these weights are relative to each other
+//here, 3 is four times as likely to be choosen than 1
 auto weightedNumber = IntSelector({{3, 4.0f}, {6, 2.0f}, {1, 1.0f}});
 
 //seeds and weights can of course be both provided simultaneously
