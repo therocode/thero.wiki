@@ -18,7 +18,7 @@ Note that as with the normal assert(), TH_ASSERT is a null operation in release 
 
 Example:
 
-```
+```cpp
 //on line 5 of main.cpp in main()
 TH_ASSERT(false, "Oops, this is an error with error code " + std::to_string(5));
 ```
