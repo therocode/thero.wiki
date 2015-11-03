@@ -48,7 +48,7 @@ IntSelector numberPool({5, 7, 10, 11});
 //add more entries...
 numberPool.add(5/*, optionalWeight*/);
 
-//...combine with another pool..
+//...combine with another selector..
 numberPool = numberPool.combineWith(IntSelector({1, 100}));
 
 //...and fetch a random item, removing it from the selector in the process
