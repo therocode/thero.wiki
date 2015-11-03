@@ -17,39 +17,39 @@ The class is templated and works on a single type at a time. Let's start by maki
 using IntSelector = th::RandomSelector<int32_t/*, CustomRandomEngine*/>;
 ```
 
-Now we can create instances and use them to get a random integer from a selection. The following returns the values uniformly distributed with a randomly picked seed.
+Now we can create instances and use them to get a random integer from a selector. The following returns the values uniformly distributed with a randomly picked seed.
 
 ```cpp
-IntSelector intSelection({1, 4, 7});
-auto number = intSelection.get(); //might produce 1, 4 or 7;
+IntSelector intSelector({1, 4, 7});
+auto number = intSelector.get(); //might produce 1, 4 or 7;
 
-number = IntSelection({7, 2, -1}).get(); //inline usage can be handy
+number = IntSelector({7, 2, -1}).get(); //inline usage can be handy
 ```
 
 This usage can be further configured as follows.
 
 ```cpp
 //uses custom seed 45 and will always give the same value
-auto seededNumber = IntSelection({3, 6, 8}, 45);
+auto seededNumber = IntSelector({3, 6, 8}, 45);
 
 //these weights are relative to each other,
 //so in this line 3 is four times as likely to be choosen over 1
-auto weightedNumber = IntSelection({{3, 4.0f}, {6, 2.0f}, {1, 1.0f}});
+auto weightedNumber = IntSelector({{3, 4.0f}, {6, 2.0f}, {1, 1.0f}});
 
 //seeds and weights can of course be both provided simultaneously
-auto probably100 = IntSelection({{1, 0.01f}, {100, 2000.0f}}, 42);
+auto probably100 = IntSelector({{1, 0.01f}, {100, 2000.0f}}, 42);
 ```
 
-It is possible to alter the selection object
+It is possible to alter the selector object
 
 ```cpp
-IntSelection numberPool({5, 7, 10, 11});
+IntSelector numberPool({5, 7, 10, 11});
 
 //add more entries...
-numberPool.add(5/*, optionalWeight*/)l
+numberPool.add(5/*, optionalWeight*/);
 
 //...combine with another pool..
-numberPool = numberPool.combineWith(IntSelection({1, 100}));
+numberPool = numberPool.combineWith(IntSelector({1, 100}));
 
 //...and fetch a random item, removing it from the selector in the process
 auto fetched = numberPool.pop();
@@ -65,7 +65,7 @@ Usage inspiration:
 enum Loot { SWORD, BOOMERANG, DAGGER };
 using LootSelector = th::RandomSelector<Loot>;
 
-Weapon droppedWeapon = LootSelector({{SWORD, 1.0f}, {BOOMERANG, 0.5f}, {DAGGER, 2.0f}}).get();
+Loot droppedLoot = LootSelector({{SWORD, 1.0f}, {BOOMERANG, 0.5f}, {DAGGER, 2.0f}}).get();
 
 using BoolSelector = th::RandomSelector<bool>;
 
