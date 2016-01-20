@@ -6,7 +6,7 @@ Here follows a list of what this repository contains.
 
 ### Polymorphic Helpers
 
-* [[CopyablePolymorphic]]
+* [[PolymorphicWrapper]]
 * [[ModuleSet]]
 
 ### Random
