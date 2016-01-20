@@ -10,7 +10,7 @@ Note: This class is only applicable in the case where a system is comprised out 
 
 ## Dependencies
 
-* [[CopyablePolymorphic]]
+* [[PolymorphicWrapper]]
 
 ## Usage
 
